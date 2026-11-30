@@ -47,9 +47,16 @@ jobs:
       - name: Package zip
         shell: bash
         run: |
-          cd dist
-          7z a -tzip ../freqtrade-windows-x64.zip freqtrade.exe
+          rm -rf bundle
+          mkdir -p bundle/user_data/strategies
+          cp dist/freqtrade.exe bundle/
+          cp windows-bundle/config.json bundle/
+          cp windows-bundle/baslat.bat bundle/
+          cp windows-bundle/user_data/strategies/SampleStrategy.py bundle/user_data/strategies/
+          cd bundle
+          7z a -tzip ../freqtrade-windows-x64.zip .
           cd ..
+          unzip -l freqtrade-windows-x64.zip
           sha256sum freqtrade-windows-x64.zip > freqtrade-windows-x64.zip.sha256
 
       - name: Upload artifact
